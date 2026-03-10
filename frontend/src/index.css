@@ -1,0 +1,219 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #2563EB;
+    --color-primary-light: #3B82F6;
+    --color-primary-dark: #1D4ED8;
+    --color-teal: #14B8A6;
+    --color-teal-light: #2DD4BF;
+    --color-teal-dark: #0D9488;
+    --color-emergency: #EF4444;
+    --color-emergency-light: #F87171;
+    --color-warning: #F59E0B;
+    --color-warning-light: #FBBF24;
+    --color-success: #10B981;
+    --color-success-light: #34D399;
+    --color-bg-primary: #F0F7FF;
+    --color-bg-card: #FFFFFF;
+    --color-bg-sidebar: #0F172A;
+    --color-text-primary: #1E293B;
+    --color-text-secondary: #64748B;
+    --color-text-light: #94A3B8;
+    --color-border: #E2E8F0;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        background: linear-gradient(135deg, #F0F7FF 0%, #E8F4FD 50%, #F0FDFA 100%);
+        color: var(--color-text-primary);
+        min-height: 100vh;
+    }
+
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #CBD5E1;
+        border-radius: 3px;
+    }
+}
+
+@layer components {
+    .glass-card {
+        background: rgba(255, 255, 255, 0.85);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 16px;
+        box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .glass-card-dark {
+        background: rgba(15, 23, 42, 0.85);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        color: white;
+    }
+
+    .stat-card {
+        background: white;
+        border-radius: 16px;
+        padding: 1.5rem;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+        border: 1px solid #F1F5F9;
+        transition: all 0.3s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #2563EB, #3B82F6);
+        color: white;
+        padding: 0.75rem 1.5rem;
+        border-radius: 12px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-emergency {
+        background: linear-gradient(135deg, #EF4444, #DC2626);
+        color: white;
+        padding: 1rem 2rem;
+        border-radius: 16px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.75rem;
+        animation: pulse-emergency 2s ease-in-out infinite;
+    }
+
+    .btn-emergency:hover {
+        transform: scale(1.05);
+        box-shadow: 0 10px 30px rgba(239, 68, 68, 0.4);
+    }
+
+    @keyframes pulse-emergency {
+
+        0%,
+        100% {
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4);
+        }
+
+        50% {
+            box-shadow: 0 0 0 15px rgba(239, 68, 68, 0);
+        }
+    }
+
+    .input-field {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 2px solid #E2E8F0;
+        border-radius: 12px;
+        font-size: 0.95rem;
+        transition: all 0.3s ease;
+        background: white;
+        outline: none;
+    }
+
+    .input-field:focus {
+        border-color: #2563EB;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    .sidebar-link {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 0.75rem 1rem;
+        border-radius: 10px;
+        color: #94A3B8;
+        text-decoration: none;
+        transition: all 0.2s ease;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .sidebar-link:hover,
+    .sidebar-link.active {
+        background: rgba(37, 99, 235, 0.15);
+        color: #3B82F6;
+    }
+
+    .risk-badge {
+        padding: 0.35rem 0.85rem;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+    }
+
+    .risk-routine {
+        background: #D1FAE5;
+        color: #065F46;
+    }
+
+    .risk-urgent {
+        background: #FEF3C7;
+        color: #92400E;
+    }
+
+    .risk-emergency {
+        background: #FEE2E2;
+        color: #991B1B;
+    }
+
+    .page-transition {
+        animation: fadeSlideIn 0.4s ease-out;
+    }
+
+    @keyframes fadeSlideIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .gradient-text {
+        background: linear-gradient(135deg, #2563EB, #14B8A6);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+}
